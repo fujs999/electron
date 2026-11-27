@@ -1,0 +1,37 @@
+import("//electron/build/args/all.gn")
+import("//electron/build/args/linux_hw_hevc.gn")
+is_component_build = false
+is_official_build = true
+
+# By default, Electron builds ffmpeg with proprietary codecs enabled. In order
+# to facilitate users who don't want to ship proprietary codecs in ffmpeg, or
+# who have an LGPL requirement to ship ffmpeg as a dynamically linked library,
+# we build ffmpeg as a shared library.
+is_component_ffmpeg = true
+
+# Common ARM platform settings.
+target_os = "linux"
+target_cpu = "arm64"
+is_debug = false
+
+# Rockchip hardware encode and decode.
+use_v4l2_codec = true
+use_v4lplugin = true
+
+# The stock GN args reject use_linux_v4l2_only, but the Rockchip patches add it.
+# Chromium 136 does not support it yet, so keep the switch for the patched tree.
+use_linux_v4l2_only = true
+
+# Allow the linker to ignore warnings.
+fatal_linker_warnings = false
+
+# Do not treat warnings as errors.
+treat_warnings_as_errors = false
+
+# Codec support.
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+enable_gpu_channel_media_capture = true
+
+# Version.
+override_electron_version = "36.9.5-rk"

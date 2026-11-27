@@ -1,0 +1,14 @@
+# Shared hardware HEVC switches for Linux.
+# x64 encodes and decodes through VA-API. arm64 and Rockchip use V4L2.
+# Backend selection stays in the platform args file.
+enable_platform_hevc = true
+enable_hevc_parser_and_hw_decoder = true
+platform_has_optional_hevc_decode_support = true
+platform_has_optional_hevc_encode_support = true
+
+# WebRTC H.265 follows the hardware HEVC parser.
+rtc_use_h265 = true
+
+# Turn on AcceleratedVideoDecoder, AcceleratedVideoDecodeLinuxGL and
+# AcceleratedVideoEncoder so H.265 can be negotiated without command line switches.
+enable_linux_hw_video_codecs_by_default = true

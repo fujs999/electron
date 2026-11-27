@@ -1,0 +1,34 @@
+import("//electron/build/args/all.gn")
+import("//electron/build/args/linux_hw_hevc.gn")
+is_component_build = false
+is_official_build = true
+
+# By default, Electron builds ffmpeg with proprietary codecs enabled. In order
+# to facilitate users who don't want to ship proprietary codecs in ffmpeg, or
+# who have an LGPL requirement to ship ffmpeg as a dynamically linked library,
+# we build ffmpeg as a shared library.
+is_component_ffmpeg = true
+
+target_cpu = "arm64"
+proprietary_codecs = true
+use_v4lplugin = true
+
+# V4L2 and VAAPI for video acceleration should not be enabled simultaneously.
+use_v4l2_codec = true
+link_pulseaudio = true
+enable_platform_ac4_audio = true
+enable_platform_dts_audio = true
+enable_platform_iamf_audio = true
+
+# enable_platform_vvc = true
+use_pulseaudio = true
+use_alsa = true
+enable_gpu_channel_media_capture = true
+ozone_auto_platforms = true
+ozone_platform = "wayland"
+ozone_platform_x11 = true
+ozone_platform_wayland = true
+
+# The V4L2 codec code imported by the Rockchip patch series doesn't build
+# without warnings, see rockchip.gn.
+treat_warnings_as_errors = false
