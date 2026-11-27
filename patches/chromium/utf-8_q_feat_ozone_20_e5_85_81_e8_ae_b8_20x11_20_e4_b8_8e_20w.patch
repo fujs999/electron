@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 14:26:35 +0800
+Subject: =?UTF-8?q?feat(ozone):=20=E5=85=81=E8=AE=B8=20X11=20=E4=B8=8E=20W?=
+ =?UTF-8?q?ayland=20=E9=80=89=E6=8B=A9=E5=8E=9F=E7=94=9F=20EGL=20GLES2?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+在允许列表中加入 egl-gles2
+X11 的 GLOzone 同时返回原生 EGL 实现
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc b/ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc
+index 91f415b330b18cf95bfe5c3d3081379a4c820b2a..b1ff455b0c95fb422b7a61161fad90f19799fd9a 100644
+--- a/ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc
++++ b/ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc
+@@ -211,6 +211,8 @@ WaylandSurfaceFactory::GetAllowedGLImplementations() {
+     impls.emplace_back(gl::ANGLEImplementation::kOpenGLES);
+     impls.emplace_back(gl::ANGLEImplementation::kSwiftShader);
+     impls.emplace_back(gl::ANGLEImplementation::kVulkan);
++    // Allow --use-gl=egl to select native EGL GLES2 alongside ANGLE.
++    impls.emplace_back(gl::kGLImplementationEGLGLES2);
+   }
+   return impls;
+ }
+diff --git a/ui/ozone/platform/x11/x11_surface_factory.cc b/ui/ozone/platform/x11/x11_surface_factory.cc
+index 8ac128ecb42af0890dd0282f6986c840614bcb26..6310230eeb1a50c98c2025a8a43752cd102929e4 100644
+--- a/ui/ozone/platform/x11/x11_surface_factory.cc
++++ b/ui/ozone/platform/x11/x11_surface_factory.cc
+@@ -175,12 +175,15 @@ std::vector<gl::GLImplementationParts>
+ X11SurfaceFactory::GetAllowedGLImplementations() {
+   return std::vector<gl::GLImplementationParts>{
+       gl::GLImplementationParts(gl::kGLImplementationEGLANGLE),
++      // Allow --use-gl=egl to select native EGL GLES2 alongside ANGLE.
++      gl::GLImplementationParts(gl::kGLImplementationEGLGLES2),
+   };
+ }
+ 
+ GLOzone* X11SurfaceFactory::GetGLOzone(
+     const gl::GLImplementationParts& implementation) {
+   switch (implementation.gl) {
++    case gl::kGLImplementationEGLGLES2:
+     case gl::kGLImplementationEGLANGLE:
+       return egl_implementation_.get();
+     default:

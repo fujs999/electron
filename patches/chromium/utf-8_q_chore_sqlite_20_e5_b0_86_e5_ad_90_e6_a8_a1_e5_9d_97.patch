@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 10:32:13 +0800
+Subject: =?UTF-8?q?chore(sqlite):=20=E5=B0=86=E5=AD=90=E6=A8=A1=E5=9D=97?=
+ =?UTF-8?q?=E6=8C=87=E5=90=91=20fujs999/sqlite=20=E7=9A=84=20electron=20?=
+ =?UTF-8?q?=E5=88=86=E6=94=AF?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+仓库地址改为 https://github.com/fujs999/sqlite.git
+记录避免与 Node.js 导出符号冲突的本地提交
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/.gitmodules b/.gitmodules
+index 61253fbdaf961bc6a18408df345ce66f04ade4ba..9eca804b97d29ac134cd5e821597f8df481c27e7 100644
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -554,7 +554,7 @@
+ 	url = https://chromium.googlesource.com/external/github.com/google/snappy
+ [submodule "third_party/sqlite/src"]
+ 	path = third_party/sqlite/src
+-	url = https://chromium.googlesource.com/chromium/deps/sqlite
++	url = https://github.com/fujs999/sqlite.git
+ [submodule "third_party/swiftshader"]
+ 	path = third_party/swiftshader
+ 	url = https://swiftshader.googlesource.com/SwiftShader
+diff --git a/DEPS b/DEPS
+index ab4f7787f61cc687bf2bf8ee2138a06e67efc459..3d7ee64e56cea461b52bf6ad61fc1b35b2f2a202 100644
+--- a/DEPS
++++ b/DEPS
+@@ -2762,7 +2762,7 @@ deps = {
+     Var('chromium_git') + '/external/github.com/google/snappy.git' + '@' + '32ded457c0b1fe78ceb8397632c416568d6714a0',
+ 
+   'src/third_party/sqlite/src':
+-    Var('chromium_git') + '/chromium/deps/sqlite.git' + '@' + '8a22b25ad7244abaf07e372cc6dc97e041d663a9',
++    'https://github.com/fujs999/sqlite.git' + '@' + '1dbbb55dec1d825a9dbf3002ff085e862ed43bd6',
+ 
+   'src/third_party/sqlite4java/cipd': {
+       'packages': [
+diff --git a/third_party/sqlite/src b/third_party/sqlite/src
+index 8a22b25ad7244abaf07e372cc6dc97e041d663a9..1dbbb55dec1d825a9dbf3002ff085e862ed43bd6 160000
+--- a/third_party/sqlite/src
++++ b/third_party/sqlite/src
+@@ -1 +1 @@
+-Subproject commit 8a22b25ad7244abaf07e372cc6dc97e041d663a9
++Subproject commit 1dbbb55dec1d825a9dbf3002ff085e862ed43bd6

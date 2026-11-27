@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 11:00:56 +0800
+Subject: =?UTF-8?q?chore(cld3):=20=E5=B0=86=E5=AD=90=E6=A8=A1=E5=9D=97?=
+ =?UTF-8?q?=E6=8C=87=E5=90=91=20fujs999/cld3=20=E7=9A=84=20electron=20?=
+ =?UTF-8?q?=E5=88=86=E6=94=AF?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+仓库地址改为 https://github.com/fujs999/cld3.git
+记录未对齐 32 位读写改为 memcpy 的本地提交
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/.gitmodules b/.gitmodules
+index d6e68e88b7923551365d8efeb4251e32fd975ddb..aa3a0f2a218ba50d78018014c2c8e4ef3eb49d9a 100644
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -183,7 +183,7 @@
+ 	gclient-condition = checkout_chromeos
+ [submodule "third_party/cld_3/src"]
+ 	path = third_party/cld_3/src
+-	url = https://chromium.googlesource.com/external/github.com/google/cld_3
++	url = https://github.com/fujs999/cld3.git
+ [submodule "third_party/colorama/src"]
+ 	path = third_party/colorama/src
+ 	url = https://chromium.googlesource.com/external/colorama
+diff --git a/DEPS b/DEPS
+index 71b423a0a5361e25b24839154095d0ffd9d35c88..f3c57ee9f96ae863e36f02c5b09a96f39d7a8c45 100644
+--- a/DEPS
++++ b/DEPS
+@@ -1959,7 +1959,7 @@ deps = {
+   },
+ 
+   'src/third_party/cld_3/src':
+-    Var('chromium_git') + '/external/github.com/google/cld_3.git' + '@' + 'b48dc46512566f5a2d41118c8c1116c4f96dc661',
++    'https://github.com/fujs999/cld3.git' + '@' + '10eacae53618059c0950a721077fa953f9998a8c',
+ 
+   'src/third_party/colorama/src':
+     Var('chromium_git') + '/external/colorama.git' + '@' + '3de9f013df4b470069d03d250224062e8cf15c49',
+diff --git a/third_party/cld_3/src b/third_party/cld_3/src
+index b48dc46512566f5a2d41118c8c1116c4f96dc661..10eacae53618059c0950a721077fa953f9998a8c 160000
+--- a/third_party/cld_3/src
++++ b/third_party/cld_3/src
+@@ -1 +1 @@
+-Subproject commit b48dc46512566f5a2d41118c8c1116c4f96dc661
++Subproject commit 10eacae53618059c0950a721077fa953f9998a8c

@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 10:32:11 +0800
+Subject: =?UTF-8?q?chore(perfetto):=20=E5=B0=86=E5=AD=90=E6=A8=A1=E5=9D=97?=
+ =?UTF-8?q?=E6=8C=87=E5=90=91=20fujs999/perfetto=20=E7=9A=84=20electron=20?=
+ =?UTF-8?q?=E5=88=86=E6=94=AF?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+仓库地址改为 https://github.com/fujs999/perfetto.git
+记录 ssize_t 与 libuv 对齐的本地提交
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/.gitmodules b/.gitmodules
+index dee734fe0fc0a2eae92bdd023884a56bf78c603f..61253fbdaf961bc6a18408df345ce66f04ade4ba 100644
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -509,7 +509,7 @@
+ 	url = https://pdfium.googlesource.com/pdfium
+ [submodule "third_party/perfetto"]
+ 	path = third_party/perfetto
+-	url = https://chromium.googlesource.com/external/github.com/google/perfetto
++	url = https://github.com/fujs999/perfetto.git
+ [submodule "third_party/perl"]
+ 	path = third_party/perl
+ 	url = https://chromium.googlesource.com/chromium/deps/perl
+diff --git a/DEPS b/DEPS
+index 4e3a5caa080733e3cd9325a3ae479828f811bbd4..ab4f7787f61cc687bf2bf8ee2138a06e67efc459 100644
+--- a/DEPS
++++ b/DEPS
+@@ -2532,7 +2532,7 @@ deps = {
+     Var('pdfium_git') + '/pdfium.git' + '@' +  Var('pdfium_revision'),
+ 
+   'src/third_party/perfetto':
+-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '054635b91453895720951f7329619d003a98b3e4',
++    'https://github.com/fujs999/perfetto.git' + '@' + 'aefd193ce6c9d945bf0eef7ac01c9ceacd4bdfc7',
+ 
+   'src/base/tracing/test/data': {
+     'bucket': 'perfetto',
+diff --git a/third_party/perfetto b/third_party/perfetto
+index 054635b91453895720951f7329619d003a98b3e4..aefd193ce6c9d945bf0eef7ac01c9ceacd4bdfc7 160000
+--- a/third_party/perfetto
++++ b/third_party/perfetto
+@@ -1 +1 @@
+-Subproject commit 054635b91453895720951f7329619d003a98b3e4
++Subproject commit aefd193ce6c9d945bf0eef7ac01c9ceacd4bdfc7

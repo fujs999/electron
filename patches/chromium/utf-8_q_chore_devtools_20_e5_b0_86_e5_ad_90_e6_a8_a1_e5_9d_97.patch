@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 10:32:07 +0800
+Subject: =?UTF-8?q?chore(devtools):=20=E5=B0=86=E5=AD=90=E6=A8=A1=E5=9D=97?=
+ =?UTF-8?q?=E6=8C=87=E5=90=91=20fujs999/devtools-frontend=20=E7=9A=84=20el?=
+ =?UTF-8?q?ectron=20=E5=88=86=E6=94=AF?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+仓库地址改为 https://github.com/fujs999/devtools-frontend.git
+记录允许 Electron 设置停靠位置的本地提交
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/.gitmodules b/.gitmodules
+index 36ed6c0b1da1f26dbc6d5188f90fa9b1f7962d50..2dc25d3b9851459a80d0f76799099e0fb50207fc 100644
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -208,7 +208,7 @@
+ 	url = https://chromium.googlesource.com/chromium/tools/depot_tools
+ [submodule "third_party/devtools-frontend/src"]
+ 	path = third_party/devtools-frontend/src
+-	url = https://chromium.googlesource.com/devtools/devtools-frontend
++	url = https://github.com/fujs999/devtools-frontend.git
+ [submodule "third_party/dom_distiller_js/dist"]
+ 	path = third_party/dom_distiller_js/dist
+ 	url = https://chromium.googlesource.com/chromium/dom-distiller/dist
+diff --git a/DEPS b/DEPS
+index 2cdc3bb8eebbca40de862f9ec9015989503c9b13..bd12a88a2cc498a916a6463852c7113d211f025d 100644
+--- a/DEPS
++++ b/DEPS
+@@ -387,7 +387,7 @@ vars = {
+   # Three lines of non-changing comments so that
+   # the commit queue can handle CLs rolling devtools-frontend
+   # and whatever else without interference from each other.
+-  'devtools_frontend_revision': 'cb82c1525a5b3d277d427b908a21a87489bec532',
++  'devtools_frontend_revision': '127158c3f6d0d6314f443dc7fc677f46a476c059',
+   # Three lines of non-changing comments so that
+   # the commit queue can handle CLs rolling libprotobuf-mutator
+   # and whatever else without interference from each other.
+@@ -1987,7 +1987,7 @@ deps = {
+     Var('chromium_git') + '/chromium/tools/depot_tools.git' + '@' + 'f40ddcd8d51626fb7be3ab3c418b3f3be801623f',
+ 
+   'src/third_party/devtools-frontend/src':
+-    Var('chromium_git') + '/devtools/devtools-frontend' + '@' + Var('devtools_frontend_revision'),
++    'https://github.com/fujs999/devtools-frontend.git' + '@' + Var('devtools_frontend_revision'),
+ 
+   'src/third_party/dom_distiller_js/dist':
+     Var('chromium_git') + '/chromium/dom-distiller/dist.git' + '@' + '199de96b345ada7c6e7e6ba3d2fa7a6911b8767d',
+diff --git a/third_party/devtools-frontend/src b/third_party/devtools-frontend/src
+index cb82c1525a5b3d277d427b908a21a87489bec532..127158c3f6d0d6314f443dc7fc677f46a476c059 160000
+--- a/third_party/devtools-frontend/src
++++ b/third_party/devtools-frontend/src
+@@ -1 +1 @@
+-Subproject commit cb82c1525a5b3d277d427b908a21a87489bec532
++Subproject commit 127158c3f6d0d6314f443dc7fc677f46a476c059

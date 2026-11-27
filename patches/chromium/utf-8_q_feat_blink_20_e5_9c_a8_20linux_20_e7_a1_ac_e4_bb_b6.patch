@@ -1,0 +1,111 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 09:39:52 +0800
+Subject: =?UTF-8?q?feat(blink):=20=E5=9C=A8=20Linux=20=E7=A1=AC=E4=BB=B6?=
+ =?UTF-8?q?=E7=BC=96=E8=A7=A3=E7=A0=81=E6=9E=84=E5=BB=BA=E4=B8=AD=E5=BC=80?=
+ =?UTF-8?q?=E6=94=BE=20WebRTC=20HEVC=20=E7=BC=96=E7=A0=81?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Linux 上由 PlatformHEVCEncoderSupport 控制 HEVC 发送
+硬件编解码默认开启时直接暴露编码器实现与能效统计
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/third_party/blink/renderer/modules/peerconnection/BUILD.gn b/third_party/blink/renderer/modules/peerconnection/BUILD.gn
+index 31913748ae672c96da2ce1bd24e57830dbad7c36..b197276e81f43f09ab361243690fe52847030964 100644
+--- a/third_party/blink/renderer/modules/peerconnection/BUILD.gn
++++ b/third_party/blink/renderer/modules/peerconnection/BUILD.gn
+@@ -184,6 +184,7 @@ blink_modules_sources("peerconnection") {
+   deps = [
+     "//build:chromecast_buildflags",
+     "//components/webrtc:thread_wrapper",
++    "//media:media_buildflags",
+     "//media/mojo/clients:clients",
+     "//services/metrics/public/cpp:ukm_builders",
+     "//third_party/abseil-cpp:absl",
+diff --git a/third_party/blink/renderer/modules/peerconnection/rtc_stats_report.cc b/third_party/blink/renderer/modules/peerconnection/rtc_stats_report.cc
+index 9bc45c3dbfcbe8128e3ef265e8a1391bd31936b6..797ea51e7aabf3272f56f751216e0ba5ca0a3ac9 100644
+--- a/third_party/blink/renderer/modules/peerconnection/rtc_stats_report.cc
++++ b/third_party/blink/renderer/modules/peerconnection/rtc_stats_report.cc
+@@ -12,6 +12,7 @@
+ #include "base/feature_list.h"
+ #include "base/notreached.h"
+ #include "base/numerics/safe_conversions.h"
++#include "media/media_buildflags.h"
+ #include "third_party/blink/public/common/features.h"
+ #include "third_party/blink/renderer/bindings/core/v8/script_value.h"
+ #include "third_party/blink/renderer/bindings/core/v8/v8_object_builder.h"
+@@ -64,19 +65,32 @@ v8::Local<v8::Value> HashMapToValue(ScriptState* script_state,
+   return v8_object;
+ }
+ 
++#if !BUILDFLAG(ENABLE_LINUX_HW_VIDEO_CODECS_BY_DEFAULT)
+ bool IsCapturing(LocalDOMWindow* window) {
+   UserMediaClient* user_media_client = UserMediaClient::From(window);
+   return user_media_client && user_media_client->IsCapturing();
+ }
++#endif
+ 
+ bool ExposeHardwareCapabilityStats(ScriptState* script_state) {
+   // According the the spec description at
+   // https://w3c.github.io/webrtc-stats/#dfn-exposing-hardware-is-allowed,
+   // hardware capabilities may be exposed if the context capturing state is
+   // true.
++  //
++  // Product builds that enable Linux hardware video codecs also expose the
++  // fields. The in-page H.265 loopback reads encoderImplementation and
++  // powerEfficientEncoder from getStats(), and this Electron page does not
++  // satisfy the capturing-state check for either a camera track or a canvas
++  // track. Other builds keep the capturing-state gate.
++#if BUILDFLAG(ENABLE_LINUX_HW_VIDEO_CODECS_BY_DEFAULT)
++  (void)script_state;
++  return true;
++#else
+   ExecutionContext* ctx = ExecutionContext::From(script_state);
+   LocalDOMWindow* window = DynamicTo<LocalDOMWindow>(ctx);
+   return window && IsCapturing(window);
++#endif
+ }
+ 
+ RTCCodecStats* ToV8Stat(ScriptState* script_state,
+diff --git a/third_party/blink/renderer/platform/peerconnection/rtc_video_encoder_factory.cc b/third_party/blink/renderer/platform/peerconnection/rtc_video_encoder_factory.cc
+index a98751649ea2da642027c486ef56709c83b89cb9..d21a404d0a0cf97afa377bc2e8a522ef53a1d7c3 100644
+--- a/third_party/blink/renderer/platform/peerconnection/rtc_video_encoder_factory.cc
++++ b/third_party/blink/renderer/platform/peerconnection/rtc_video_encoder_factory.cc
+@@ -173,8 +173,7 @@ std::optional<webrtc::SdpVideoFormat> VEAToWebRTCFormat(
+     }
+     webrtc::SdpVideoFormat format("VP9");
+     format.parameters = {
+-        {webrtc::kVP9FmtpProfileId,
+-         webrtc::VP9ProfileToString(vp9_profile)}};
++        {webrtc::kVP9FmtpProfileId, webrtc::VP9ProfileToString(vp9_profile)}};
+     FillScalabilityModes(format, profile);
+     return format;
+   }
+@@ -286,8 +285,9 @@ SupportedFormats GetSupportedFormatsInternal(
+   SupportedFormats low_priority_formats;
+ 
+   auto profiles = gpu_factories->GetVideoEncodeAcceleratorSupportedProfiles();
+-  if (!profiles)
++  if (!profiles) {
+     return supported_formats;
++  }
+ 
+   // |profiles| are either the info at GpuInfo instance or the info got by
+   // querying GPU process.
+@@ -403,9 +403,11 @@ RTCVideoEncoderFactory::RTCVideoEncoderFactory(
+   // We may not need to add check for media::kPlatformHEVCEncoderSupport here
+   // but it's added for consistency with other codecs like H264 and AV1.
+   if (
+-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_ANDROID) || \
++    BUILDFLAG(IS_LINUX)
+       !base::FeatureList::IsEnabled(media::kPlatformHEVCEncoderSupport) ||
+-#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_ANDROID)
++#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_ANDROID) ||
++        // BUILDFLAG(IS_LINUX)
+       !base::FeatureList::IsEnabled(::features::kWebRtcAllowH265Send)) {
+     disabled_profiles_.emplace_back(media::HEVCPROFILE_MAIN);
+     disabled_profiles_.emplace_back(media::HEVCPROFILE_MAIN10);

@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 12:30:18 +0800
+Subject: =?UTF-8?q?chore(content):=20=E5=BF=BD=E7=95=A5=E4=B8=8B=E8=BD=BD?=
+ =?UTF-8?q?=E7=9A=84=20Meet=20GPU=20=E6=B5=8B=E8=AF=95=E8=B5=84=E6=BA=90?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+忽略 content/test/data/gpu/meet_effects 目录
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/.gitignore b/.gitignore
+index 5ca6d03b709ef119ccd6482b2f305f8a3aeb7438..23e8a498ce277f0a0defd45cd284dca7c1f31481 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -210,6 +210,7 @@ vs-chromium-project.txt
+ /content/test/data/gpu/gpu_reference/
+ /content/test/data/gpu/mediapipe/
+ /content/test/data/gpu/mediapipe_zip/mediapipe_chromium_tests.zip
++/content/test/data/gpu/meet_effects/
+ /content/test/data/layout_tests/
+ /content/test/data/plugin/
+ /content/test/gpu/.webgpu_typescript/

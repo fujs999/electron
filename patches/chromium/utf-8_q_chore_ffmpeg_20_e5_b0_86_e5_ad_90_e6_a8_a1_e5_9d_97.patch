@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 10:32:09 +0800
+Subject: =?UTF-8?q?chore(ffmpeg):=20=E5=B0=86=E5=AD=90=E6=A8=A1=E5=9D=97?=
+ =?UTF-8?q?=E6=8C=87=E5=90=91=20fujs999/ffmpeg=20=E7=9A=84=20electron=20?=
+ =?UTF-8?q?=E5=88=86=E6=94=AF?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+仓库地址改为 https://github.com/fujs999/ffmpeg.git
+记录使用 loader_path 链接 libffmpeg.dylib 的本地提交
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/.gitmodules b/.gitmodules
+index 2dc25d3b9851459a80d0f76799099e0fb50207fc..dee734fe0fc0a2eae92bdd023884a56bf78c603f 100644
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -227,7 +227,7 @@
+ 	url = https://chromium.googlesource.com/external/github.com/fastfloat/fast_float
+ [submodule "third_party/ffmpeg"]
+ 	path = third_party/ffmpeg
+-	url = https://chromium.googlesource.com/chromium/third_party/ffmpeg
++	url = https://github.com/fujs999/ffmpeg.git
+ [submodule "third_party/flac"]
+ 	path = third_party/flac
+ 	url = https://chromium.googlesource.com/chromium/deps/flac
+diff --git a/DEPS b/DEPS
+index bd12a88a2cc498a916a6463852c7113d211f025d..4e3a5caa080733e3cd9325a3ae479828f811bbd4 100644
+--- a/DEPS
++++ b/DEPS
+@@ -507,7 +507,7 @@ vars = {
+   # Three lines of non-changing comments so that
+   # the commit queue can handle CLs rolling ffmpeg
+   # and whatever else without interference from each other.
+-  'ffmpeg_revision': 'fbce2a76c00cd2e5aeffe3c2e71d44c284ec52d6',
++  'ffmpeg_revision': '6b4a6697a5458975fdc274ecf57a26697b395cb0',
+   # Three lines of non-changing comments so that
+   # the commit queue can handle CLs rolling beto-core
+   # and whatever else without interference from each other.
+@@ -2018,7 +2018,7 @@ deps = {
+     Var('chromium_git') + '/external/github.com/fastfloat/fast_float.git' + '@' + 'cb1d42aaa1e14b09e1452cfdef373d051b8c02a4',
+ 
+   'src/third_party/ffmpeg':
+-    Var('chromium_git') + '/chromium/third_party/ffmpeg.git' + '@' + Var('ffmpeg_revision'),
++    'https://github.com/fujs999/ffmpeg.git' + '@' + Var('ffmpeg_revision'),
+ 
+   'src/third_party/flac':
+     Var('chromium_git') + '/chromium/deps/flac.git' + '@' + '689da3a7ed50af7448c3f1961d1791c7c1d9c85c',
+diff --git a/third_party/ffmpeg b/third_party/ffmpeg
+index fbce2a76c00cd2e5aeffe3c2e71d44c284ec52d6..6b4a6697a5458975fdc274ecf57a26697b395cb0 160000
+--- a/third_party/ffmpeg
++++ b/third_party/ffmpeg
+@@ -1 +1 @@
+-Subproject commit fbce2a76c00cd2e5aeffe3c2e71d44c284ec52d6
++Subproject commit 6b4a6697a5458975fdc274ecf57a26697b395cb0

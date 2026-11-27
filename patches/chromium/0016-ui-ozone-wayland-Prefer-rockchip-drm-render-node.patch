@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Caesar Wang <wxt@rock-chips.com>
+Date: Fri, 12 Sep 2025 16:58:06 +0800
+Subject: ui: ozone: wayland: Prefer rockchip drm render node
+
+Signed-off-by: Jeffy Chen <jeffy.chen@rock-chips.com>
+
+diff --git a/ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc b/ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc
+index 2fca3836b098597bbc84c6977ae6bb79cef2ffc4..e7abd533cd576a2bb790aeee420b2fe7c1727504 100644
+--- a/ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc
++++ b/ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc
+@@ -100,8 +100,8 @@ void DrmRenderNodePathFinder::FindDrmRenderNodePath() {
+     return;
+   }
+ 
+-  static constexpr const char* preferred_drivers[3] = {"i915", "amdgpu",
+-                                                       "virtio_gpu"};
++  static constexpr const char* preferred_drivers[4] = {"i915", "amdgpu",
++                                                       "virtio_gpu", "rockchip"};
+   for (const char* preferred_driver : preferred_drivers) {
+     for (const auto& [driver, node] : driver_to_nodes) {
+       if (driver == preferred_driver) {

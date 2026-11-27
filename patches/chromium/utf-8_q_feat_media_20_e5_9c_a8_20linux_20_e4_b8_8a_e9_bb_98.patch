@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 15:52:58 +0800
+Subject: =?UTF-8?q?feat(media):=20=E5=9C=A8=20Linux=20=E4=B8=8A=E9=BB=98?=
+ =?UTF-8?q?=E8=AE=A4=E5=90=AF=E7=94=A8=20HEVC=20=E8=A7=A3=E6=9E=90?=
+ =?UTF-8?q?=E4=B8=8E=E7=A1=AC=E4=BB=B6=E8=A7=A3=E7=A0=81?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+enable_hevc_parser_and_hw_decoder 增加 is_linux
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/media/media_options.gni b/media/media_options.gni
+index 0c50008401ce15b631b4e49af8e07287dd79dbda..2cac065235e3e5903131dd2069ee34f785da5a2b 100644
+--- a/media/media_options.gni
++++ b/media/media_options.gni
+@@ -120,7 +120,7 @@ declare_args() {
+ 
+   # Enable inclusion of the HEVC/H265 parser and also enable HEVC/H265 decoding
+   # with hardware acceleration assist. Enabled by default for fuzzer builds,
+-  # Windows, Mac, and Android.
++  # Windows, Mac, Android, and Linux.
+   enable_hevc_parser_and_hw_decoder =
+       proprietary_codecs &&
+       (use_fuzzing_engine || is_win || is_apple || is_android || is_linux)

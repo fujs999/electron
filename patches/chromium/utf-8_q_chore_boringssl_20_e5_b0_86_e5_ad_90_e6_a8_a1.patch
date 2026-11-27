@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fujs <fujs999@qq.com>
+Date: Fri, 27 Nov 2026 10:32:05 +0800
+Subject: =?UTF-8?q?chore(boringssl):=20=E5=B0=86=E5=AD=90=E6=A8=A1?=
+ =?UTF-8?q?=E5=9D=97=E6=8C=87=E5=90=91=20fujs999/boringssl=20=E7=9A=84=20e?=
+ =?UTF-8?q?lectron=20=E5=88=86=E6=94=AF?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+仓库地址改为 https://github.com/fujs999/boringssl.git
+记录额外密码算法接口的本地提交
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+diff --git a/.gitmodules b/.gitmodules
+index 3d76140ff12d11ae85fcabcee3f0b50f03fc9cb0..36ed6c0b1da1f26dbc6d5188f90fa9b1f7962d50 100644
+--- a/.gitmodules
++++ b/.gitmodules
+@@ -160,7 +160,7 @@
+ 	url = https://chromium.googlesource.com/external/github.com/google/benchmark
+ [submodule "third_party/boringssl/src"]
+ 	path = third_party/boringssl/src
+-	url = https://boringssl.googlesource.com/boringssl
++	url = https://github.com/fujs999/boringssl.git
+ [submodule "third_party/breakpad/breakpad"]
+ 	path = third_party/breakpad/breakpad
+ 	url = https://chromium.googlesource.com/breakpad/breakpad
+diff --git a/DEPS b/DEPS
+index 697e2f4c1f7c53f3cf2e8cbd3beb83e861541831..2cdc3bb8eebbca40de862f9ec9015989503c9b13 100644
+--- a/DEPS
++++ b/DEPS
+@@ -315,7 +315,7 @@ vars = {
+   # Three lines of non-changing comments so that
+   # the commit queue can handle CLs rolling BoringSSL
+   # and whatever else without interference from each other.
+-  'boringssl_revision': 'a9993612faac4866bc33ca8ff37bfd0659af1c48',
++  'boringssl_revision': 'd6fb1615a1aa724a47602d967ebf42089900c9a4',
+   # Three lines of non-changing comments so that
+   # the commit queue can handle CLs rolling Fuchsia sdk
+   # and whatever else without interference from each other.
+@@ -1919,7 +1919,7 @@ deps = {
+   },
+ 
+   'src/third_party/boringssl/src':
+-    Var('boringssl_git') + '/boringssl.git' + '@' +  Var('boringssl_revision'),
++    'https://github.com/fujs999/boringssl.git' + '@' + Var('boringssl_revision'),
+ 
+   'src/third_party/breakpad/breakpad':
+     Var('chromium_git') + '/breakpad/breakpad.git' + '@' + Var('breakpad_revision'),
+diff --git a/third_party/boringssl/src b/third_party/boringssl/src
+index a9993612faac4866bc33ca8ff37bfd0659af1c48..d6fb1615a1aa724a47602d967ebf42089900c9a4 160000
+--- a/third_party/boringssl/src
++++ b/third_party/boringssl/src
+@@ -1 +1 @@
+-Subproject commit a9993612faac4866bc33ca8ff37bfd0659af1c48
++Subproject commit d6fb1615a1aa724a47602d967ebf42089900c9a4
