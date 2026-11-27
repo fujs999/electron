@@ -34,4 +34,4 @@ ffmpeg_branding = "Chrome"
 enable_gpu_channel_media_capture = true
 
 # Version.
-override_electron_version = "36.9.5-rk"
+override_electron_version = "36.9.5-rk-hevc"

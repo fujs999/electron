@@ -32,3 +32,6 @@ ozone_platform_wayland = true
 # The V4L2 codec code imported by the Rockchip patch series doesn't build
 # without warnings, see rockchip.gn.
 treat_warnings_as_errors = false
+
+# Version.
+override_electron_version = "36.9.5-hevc"

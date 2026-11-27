@@ -33,3 +33,6 @@ ozone_platform = "wayland"
 ozone_platform_x11 = true
 ozone_platform_wayland = true
 treat_warnings_as_errors = false
+
+# Version.
+override_electron_version = "36.9.5-hevc"
